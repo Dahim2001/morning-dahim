@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Responsive professional student dashboard built with Bootstrap 5, HTML, CSS and modular JavaScript.">
+<title>StudentHub — Student Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class="bi bi-mortarboard-fill"></i></div>
+      <div><strong>StudentHub</strong><small>Learning Portal</small></div>
+    </div>
+    <nav class="side-nav" aria-label="Sidebar navigation">
+      <a class="active" href="#overview"><i class="bi bi-grid-1x2-fill"></i> Overview</a>
+      <a href="#grades"><i class="bi bi-bar-chart-fill"></i> Grades</a>
+      <a href="#attendance"><i class="bi bi-calendar2-check-fill"></i> Attendance</a>
+      <a href="#profile"><i class="bi bi-person-fill"></i> My Profile</a>
+      <a href="#assignments"><i class="bi bi-journal-text"></i> Assignments</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="support-card"><i class="bi bi-headset"></i><strong>Need help?</strong><span>Contact student support</span><button>Get support</button></div>
+      <a href="#" class="logout"><i class="bi bi-box-arrow-left"></i> Sign out</a>
+    </div>
+  </aside>
+
+  <div class="page-wrap">
+    <header class="topbar">
+      <button class="icon-btn mobile-toggle" id="menuToggle" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <div class="crumb"><span>Portal</span><i class="bi bi-chevron-right"></i><strong>Overview</strong></div>
+      <div class="top-actions">
+        <div class="status"><span class="live-dot"></span> Live sync <small id="lastSync">Just now</small></div>
+        <button class="icon-btn" aria-label="Notifications"><i class="bi bi-bell"></i><span class="notify-dot"></span></button>
+        <div class="avatar">DA</div>
+      </div>
+    </header>
+
+    <main class="content" id="overview">
+      <section class="welcome-row">
+        <div><span class="eyebrow">MONDAY • 10 AUGUST 2026</span><h1>Good morning, Dahim <span>👋</span></h1><p>Here’s a quick look at your academic progress and upcoming work.</p></div>
+        <button class="export-btn" id="exportBtn"><i class="bi bi-download"></i> Export report</button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-icon blue"><i class="bi bi-graph-up-arrow"></i></div><div><span>Overall GPA</span><strong>3.72</strong><small class="positive">↑ 0.18 this term</small></div></article>
+        <article class="stat-card"><div class="stat-icon green"><i class="bi bi-calendar2-check"></i></div><div><span>Attendance</span><strong>94.6%</strong><small class="positive">↑ 2.4% this month</small></div></article>
+        <article class="stat-card"><div class="stat-icon amber"><i class="bi bi-hourglass-split"></i></div><div><span>Assignments</span><strong>8 <small>/ 10</small></strong><small class="neutral">2 due this week</small></div></article>
+        <article class="stat-card"><div class="stat-icon purple"><i class="bi bi-award"></i></div><div><span>Class rank</span><strong>#12</strong><small class="positive">Top 10% of class</small></div></article>
+      </section>
+
+      <div id="liveBadge" class="update-badge" role="status" aria-live="polite"><i class="bi bi-arrow-repeat"></i><span>Live update detected — your dashboard has new data.</span><button aria-label="Dismiss update">×</button></div>
+
+      <section class="dashboard-grid">
+        <article class="panel grades-panel" id="grades">
+          <div class="panel-head"><div><span class="eyebrow">ACADEMIC PERFORMANCE</span><h2>Grades overview</h2></div><button class="more-btn">This term <i class="bi bi-chevron-down"></i></button></div>
+          <div class="chart-wrap"><canvas id="gradeChart" height="220" aria-label="Grades trend chart"></canvas></div>
+          <div class="legend"><span><i class="legend-dot"></i> Current average</span><strong>86.4%</strong></div>
+        </article>
+
+        <article class="panel attendance-panel" id="attendance">
+          <div class="panel-head"><div><span class="eyebrow">ATTENDANCE</span><h2>Attendance record</h2></div><span class="tiny-status"><i class="bi bi-circle-fill"></i> On track</span></div>
+          <div class="attendance-ring"><div><strong>94.6%</strong><span>Present</span></div></div>
+          <div class="attendance-stats"><div><span>Present</span><strong>52</strong></div><div><span>Late</span><strong>2</strong></div><div><span>Absent</span><strong>3</strong></div></div>
+          <div class="progress-label"><span>Monthly target</span><strong>94.6 / 90%</strong></div><div class="progress"><div class="progress-bar" style="width:94.6%"></div></div>
+        </article>
+      </section>
+
+      <section class="panel assignments-panel" id="assignments">
+        <div class="panel-head"><div><span class="eyebrow">COURSEWORK</span><h2>Grades & assignments</h2></div><a href="#" class="view-all">View all <i class="bi bi-arrow-up-right"></i></a></div>
+        <div class="table-responsive">
+          <table class="table align-middle dashboard-table">
+            <thead><tr><th>Course</th><th>Assignment</th><th>Due date</th><th>Grade</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><span class="course-icon cyan">CS</span><strong>Web Development</strong></td><td>Responsive UI Project</td><td>14 Aug 2026</td><td><b>92%</b></td><td><span class="badge-soft success">Submitted</span></td></tr>
+              <tr><td><span class="course-icon violet">DB</span><strong>Database Systems</strong></td><td>SQL Optimization</td><td>16 Aug 2026</td><td><b>—</b></td><td><span class="badge-soft warning">Due soon</span></td></tr>
+              <tr><td><span class="course-icon orange">UX</span><strong>UI/UX Design</strong></td><td>Design System Audit</td><td>20 Aug 2026</td><td><b>88%</b></td><td><span class="badge-soft success">Graded</span></td></tr>
+              <tr><td><span class="course-icon green">AI</span><strong>Artificial Intelligence</strong></td><td>Model Evaluation</td><td>25 Aug 2026</td><td><b>—</b></td><td><span class="badge-soft neutral">Not started</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dashboard-grid bottom-grid">
+        <article class="panel" id="profile">
+          <div class="panel-head"><div><span class="eyebrow">STUDENT PROFILE</span><h2>Personal details</h2></div><button class="icon-btn"><i class="bi bi-pencil"></i></button></div>
+          <div class="profile-head"><div class="profile-avatar">DA</div><div><h3>Dahim Ahmed</h3><p>Computer Science • Year 2</p></div><span class="profile-status">Active</span></div>
+          <div class="profile-list"><div><span>Email</span><strong>dahim@example.com</strong></div><div><span>Student ID</span><strong>ST-20481</strong></div><div><span>Campus</span><strong>North Campus</strong></div></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><span class="eyebrow">UPCOMING</span><h2>Next deadlines</h2></div><i class="bi bi-calendar3"></i></div>
+          <div class="deadline"><span class="date-box"><b>14</b><small>AUG</small></span><div><strong>Responsive UI Project</strong><span>Web Development</span></div><i class="bi bi-chevron-right"></i></div>
+          <div class="deadline"><span class="date-box amber-box"><b>16</b><small>AUG</small></span><div><strong>SQL Optimization</strong><span>Database Systems</span></div><i class="bi bi-chevron-right"></i></div>
+          <div class="deadline"><span class="date-box purple-box"><b>20</b><small>AUG</small></span><div><strong>Design System Audit</strong><span>UI/UX Design</span></div><i class="bi bi-chevron-right"></i></div>
+        </article>
+      </section>
+    </main>
+    <footer>StudentHub Dashboard <span>•</span> Last synchronized <span id="footerSync">just now</span></footer>
+  </div>
+</div>
+<div class="mobile-overlay" id="overlay"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
